@@ -165,7 +165,7 @@ submitBtn.addEventListener('click', async () => {
   }
 });
 
-resetBtn.addEventListener('click', () => flow.cancel());
+resetBtn.addEventListener('click', () => flow.reset());
 
 document.addEventListener('keydown', (e) => {
   if (e.key === 'Escape' && camModal.classList.contains('open')) flow.cancel();

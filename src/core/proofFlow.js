@@ -168,7 +168,6 @@ export class BookinProofFlow {
     const win = this.getWindowStatus();
     if (!win.allowed) throw new Error(win.message);
 
-    this._clearCapture();
     this.state = FLOW_STATE.OPENING_CAMERA;
     this._emit();
 
@@ -188,7 +187,12 @@ export class BookinProofFlow {
       this.camera.stop();
       this.error = err?.message || 'Gagal membuka kamera.';
       const currentWin = this.getWindowStatus();
-      this.state = currentWin.allowed ? FLOW_STATE.IDLE : this._lockedStateFromWindow(currentWin);
+      if (!currentWin.allowed) {
+        this._clearCapture();
+        this.state = this._lockedStateFromWindow(currentWin);
+      } else {
+        this.state = this.captureResult ? FLOW_STATE.PREVIEW : FLOW_STATE.IDLE;
+      }
       this._emit();
       throw err;
     }
@@ -216,11 +220,23 @@ export class BookinProofFlow {
   }
 
   async retake(videoEl) {
-    this._clearCapture();
     return this.openCamera(videoEl);
   }
 
   cancel() {
+    this.camera.stop();
+    this.error = null;
+    const win = this.getWindowStatus();
+    if (!win.allowed) {
+      this._clearCapture();
+      this.state = this._lockedStateFromWindow(win);
+    } else {
+      this.state = this.captureResult ? FLOW_STATE.PREVIEW : FLOW_STATE.IDLE;
+    }
+    this._emit();
+  }
+
+  reset() {
     this.camera.stop();
     this._clearCapture();
     this.error = null;
