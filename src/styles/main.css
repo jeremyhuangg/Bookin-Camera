@@ -1,0 +1,298 @@
+:root {
+  --bg: #f5f7fa;
+  --surface: #ffffff;
+  --ink: #111827;
+  --line: #e5e7eb;
+  --primary: #0f766e;
+  --primary-hover: #115e59;
+  --ok-bg: #ecfdf5;
+  --ok-ink: #065f46;
+  --err-bg: #fef2f2;
+  --err-ink: #991b1b;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.shell {
+  max-width: 420px;
+  margin: 0 auto;
+  padding: 36px 16px;
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 20px;
+  box-shadow: 0 8px 24px rgba(17, 24, 39, 0.05);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.time-head {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.clock {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 12.5px;
+  font-weight: 700;
+  background: #f3f4f6;
+  padding: 4px 10px;
+  border-radius: 8px;
+}
+
+/* Switcher 3 posisi */
+.switcher {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4px;
+  padding: 4px;
+  background: #eef2f6;
+  border-radius: 12px;
+}
+
+.sw-btn {
+  border: 0;
+  background: transparent;
+  color: #4b5563;
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 700;
+  padding: 9px 6px;
+  border-radius: 9px;
+  cursor: pointer;
+}
+
+.sw-btn.active {
+  background: #fff;
+  color: var(--primary);
+  box-shadow: 0 2px 6px rgba(17, 24, 39, 0.08);
+}
+
+.device-warn,
+.error-msg {
+  margin: 0;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--err-bg);
+  color: var(--err-ink);
+  border: 1px solid #fecaca;
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+.preview-state {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.preview-img {
+  width: 100%;
+  max-height: 420px;
+  object-fit: contain;
+  border-radius: 12px;
+  background: #0f172a;
+  display: block;
+}
+
+.actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 16px;
+  border-radius: 11px;
+  border: 1.5px solid transparent;
+  font-size: 14px;
+  font-weight: 700;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.btn-full {
+  width: 100%;
+}
+
+.btn-sm {
+  padding: 7px 12px;
+  font-size: 12.5px;
+}
+
+.btn-primary {
+  background: var(--primary);
+  color: #fff;
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: var(--primary-hover);
+}
+
+.btn-outline {
+  background: #fff;
+  border-color: #d1d5db;
+  color: var(--ink);
+}
+
+.done-box {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: var(--ok-bg);
+  color: var(--ok-ink);
+  font-size: 13px;
+}
+
+/* Fullscreen Live Camera Modal */
+.cam {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: #0b0f17;
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: max(16px, env(safe-area-inset-top)) 16px max(22px, env(safe-area-inset-bottom));
+}
+
+.cam.open {
+  display: flex;
+}
+
+.cam-stage {
+  position: relative;
+  width: min(100%, 440px);
+  flex: 1;
+  max-height: 74vh;
+  border-radius: 18px;
+  overflow: hidden;
+  background: #000;
+}
+
+/* Tanpa scaleX(-1) karena kamera belakang tidak boleh di-mirror */
+.cam-stage video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.cam-guide {
+  position: absolute;
+  inset: 12% 10%;
+  border: 2px dashed rgba(255, 255, 255, 0.72);
+  border-radius: 16px;
+  pointer-events: none;
+  box-shadow: 0 0 0 9999px rgba(0, 0, 0, 0.35);
+}
+
+.cam-caption {
+  margin: 0;
+  color: #e5e7eb;
+  font-size: 13px;
+  text-align: center;
+}
+
+.cam-actions {
+  width: min(100%, 440px);
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+}
+
+.cam-cancel {
+  justify-self: start;
+  background: rgba(255, 255, 255, 0.92);
+  color: #111827;
+}
+
+.cam-spacer {
+  width: 1px;
+}
+
+.shutter {
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  border: 4px solid #fff;
+  background: rgba(255, 255, 255, 0.22);
+  padding: 0;
+  position: relative;
+  cursor: pointer;
+}
+
+.shutter::after {
+  content: '';
+  position: absolute;
+  inset: 6px;
+  border-radius: 50%;
+  background: #fff;
+}
+
+.shutter:active:not(:disabled) {
+  transform: scale(0.92);
+}
+
+.shutter:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 20px;
+  transform: translate(-50%, 14px);
+  background: #111827;
+  color: #fff;
+  padding: 10px 15px;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 600;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 200;
+  transition: opacity 0.2s, transform 0.2s;
+  max-width: 90vw;
+  text-align: center;
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}

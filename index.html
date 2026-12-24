@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Bookin Camera</title>
+  <link rel="stylesheet" href="./src/styles/main.css" />
+</head>
+<body>
+  <main class="shell">
+    <section class="card">
+      <!-- Jam simulasi & Switcher 3 fase (Start, 45 Menit Terakhir, Selesai) -->
+      <div class="time-head">
+        <code class="clock" id="simClock">--:--:--</code>
+      </div>
+      <div class="switcher" id="timeSwitcher" role="group" aria-label="Simulasi waktu">
+        <button type="button" class="sw-btn" data-phase="start">Start</button>
+        <button type="button" class="sw-btn active" data-phase="last45">45 Menit Terakhir</button>
+        <button type="button" class="sw-btn" data-phase="done">Selesai</button>
+      </div>
+
+      <!-- Peringatan otomatis jika dibuka lewat laptop / PC -->
+      <div class="device-warn hidden" id="deviceWarn" role="alert"></div>
+
+      <!-- Tombol kamera & Preview (TANPA input file / galeri) -->
+      <div id="emptyState" class="capture-wrap">
+        <button type="button" class="btn btn-primary btn-full" id="openCamBtn">
+          Ambil Foto Filter
+        </button>
+      </div>
+
+      <div id="previewState" class="preview-state hidden">
+        <img id="previewImg" class="preview-img" alt="Pratinjau foto filter" />
+        <div class="actions" id="previewActions">
+          <button type="button" class="btn btn-outline" id="retakeBtn">Foto Ulang</button>
+          <button type="button" class="btn btn-primary" id="submitBtn">Kirim Bukti</button>
+        </div>
+        <div class="done-box hidden" id="submittedBox">
+          <strong>Bukti terkirim (Simulasi API)</strong>
+          <button type="button" class="btn btn-outline btn-sm" id="resetBtn">Reset</button>
+        </div>
+      </div>
+
+      <p class="error-msg hidden" id="errorMsg" role="alert"></p>
+    </section>
+  </main>
+
+  <!-- Modal Kamera Live Fullscreen -->
+  <div class="cam" id="camModal" role="dialog" aria-modal="true" aria-label="Kamera langsung">
+    <div class="cam-stage">
+      <video id="camVideo" autoplay playsinline muted></video>
+      <div class="cam-guide" aria-hidden="true"></div>
+    </div>
+    <p class="cam-caption">Arahkan kamera belakang ke filter mesin cuci yang bersih</p>
+    <div class="cam-actions">
+      <button type="button" class="btn cam-cancel" id="camCancelBtn">Batal</button>
+      <button type="button" class="shutter" id="camShotBtn" aria-label="Jepret foto"></button>
+      <span class="cam-spacer" aria-hidden="true"></span>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="./src/demo/app.js"></script>
+</body>
+</html>
