@@ -236,7 +236,7 @@ export class BookinProofFlow {
     const win = this.getWindowStatus();
     if (!win.allowed) throw new Error(win.message);
 
-    const formData =  (this.captureResult, this.photoFieldName);
+    const formData = buildProofFormData(this.captureResult, this.photoFieldName);
     const payload = {
       file: this.captureResult.file,
       blob: this.captureResult.blob,
