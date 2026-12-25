@@ -1,4 +1,4 @@
-# Bookin Camera v2
+# Bookin Camera
 
 Business logic kamera langsung (Vanilla JS / ES Module, tanpa framework) + web dummy minimalis untuk fitur **foto bukti filter mesin cuci** pada website **Bookin**.
 
