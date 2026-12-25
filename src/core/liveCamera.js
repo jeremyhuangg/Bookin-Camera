@@ -7,7 +7,7 @@ export function isMobileDevice() {
 }
 
 /**
- * Kontroler kamera langsung (getUserMedia only).
+ * Kontroler kamera langsung (getUserMedia only), web api bawaan untuk kontrol kamera.
  * - Blokir laptop / PC (tidak pernah menyalakan webcam).
  * - Tanpa fallback galeri (<input type="file">).
  * - Wajib kamera belakang HP (facingMode: { exact: 'environment' }).
@@ -66,9 +66,9 @@ export class LiveCamera {
       throw this._formatError(err);
     }
 
-    const [track] = stream.getVideoTracks();
+    const [track] = stream.getVideoTracks(); // track to start the camera
     const facing = track?.getSettings?.().facingMode;
-    if (facing && facing !== 'environment') {
+    if (facing && facing !== 'environment') { // cek lagi dia kamera belakang or not
       stream.getTracks().forEach((t) => t.stop());
       throw new Error('Wajib menggunakan kamera belakang HP.');
     }
@@ -77,10 +77,10 @@ export class LiveCamera {
     this.videoEl = videoEl;
 
     this.videoEl.playsInline = true; // supaya ga error di safari
-    this.videoEl.muted = true; // supaya bisa autoplay
+    this.videoEl.muted = true; // supaya bisa autoplay (syarat autoplay)
     this.videoEl.autoplay = true;
     this.videoEl.srcObject = this.stream;
-    await this._waitVideoReady(this.videoEl);
+    await this._waitVideoReady(this.videoEl); // waiting til the camera ready
   }
 
   stop() {
@@ -93,7 +93,7 @@ export class LiveCamera {
     this.videoEl = null;
   }
 
-  async _waitVideoReady(videoEl) {
+  async _waitVideoReady(videoEl) { // camera should be ready when loadedmetadata finally triggered
     if (videoEl.readyState < 1 || !videoEl.videoWidth) {
       await new Promise((resolve) => {
         const timer = setTimeout(() => {

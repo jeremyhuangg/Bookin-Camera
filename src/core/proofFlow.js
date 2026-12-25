@@ -12,11 +12,9 @@ export const FLOW_STATE = Object.freeze({
   SUBMITTED: 'SUBMITTED',           // Berhasil dikirim
 });
 
-/**
- * Cek apakah waktu sekarang berada di dalam 45 menit terakhir sebelum `endTime`.
- */
+// Cek apakah waktu sekarang berada di dalam 45 menit terakhir sebelum `endTime`.
 export function checkUploadWindow(endTime, now = new Date(), windowMinutes = 45) {
-  const end = endTime instanceof Date ? endTime : new Date(endTime);
+  const end = endTime instanceof Date ? endTime : new Date(endTime); // in case kalau ngambil time dari backend trus dapetnya bentuk json, jadi diubah ke date dulu
   const current = now instanceof Date ? now : new Date(now);
 
   if (Number.isNaN(end.getTime())) {
@@ -45,9 +43,7 @@ export function checkUploadWindow(endTime, now = new Date(), windowMinutes = 45)
   return { allowed: true, status: 'OPEN', message: '' };
 }
 
-/**
- * Bungkus hasil foto ke FormData siap kirim ke backend Bookin (mis. multer).
- */
+// Bungkus hasil foto ke FormData siap kirim ke backend Bookin (mis. multer).
 export function buildProofFormData(capture, photoFieldName = 'photo') {
   const formData = new FormData();
   formData.append(photoFieldName, capture.file, capture.file.name);
@@ -56,9 +52,6 @@ export function buildProofFormData(capture, photoFieldName = 'photo') {
   return formData;
 }
 
-/**
- * Business logic inti kamera bukti filter Bookin (framework-agnostic).
- */
 export class BookinProofFlow {
   constructor(config = {}) {
     this.userName = String(config.userName ?? '');
@@ -111,10 +104,7 @@ export class BookinProofFlow {
     return status.status === 'EXPIRED' ? FLOW_STATE.EXPIRED : FLOW_STATE.LOCKED;
   }
 
-  /**
-   * Sinkronisasi state terhadap waktu saat ini.
-   * Jika waktu habis saat kamera terbuka / preview, otomatis tutup kamera & hapus preview.
-   */
+  // Sinkronisasi state terhadap waktu saat ini. Jika waktu habis saat kamera terbuka / preview, otomatis tutup kamera & hapus preview.
   syncWindow({ silent = false } = {}) {
     const status = this.getWindowStatus();
 
@@ -253,7 +243,7 @@ export class BookinProofFlow {
     if (!win.allowed) throw new Error(win.message);
 
     const formData = buildProofFormData(this.captureResult, this.photoFieldName);
-    const payload = {
+    const payload = { // multipart/form-data
       file: this.captureResult.file,
       blob: this.captureResult.blob,
       formData,
@@ -264,8 +254,7 @@ export class BookinProofFlow {
     this._emit();
 
     try {
-      const response =
-        typeof this.onSubmit === 'function' ? await this.onSubmit(payload) : { ok: true };
+      const response = typeof this.onSubmit === 'function' ? await this.onSubmit(payload) : { ok: true };
       this.state = FLOW_STATE.SUBMITTED;
       this._emit();
       return { response, ...payload };

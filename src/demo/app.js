@@ -107,7 +107,7 @@ function render(snap) {
 
 jumpToPhase('last45');
 
-// Inisialisasi core business logic
+// Inisialisasi
 const flow = new BookinProofFlow({
   userName: DUMMY_USER_NAME,
   endTime: demoEndTime,
