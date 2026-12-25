@@ -11,8 +11,6 @@ Business logic kamera langsung (Vanilla JS / ES Module, tanpa framework) + web d
 ```text
 Bookin Camera 2/
 ├── index.html               # Web dummy (Jam + Switcher Start / 45 Menit Terakhir / Selesai + Tombol Kamera)
-├── package.json             # Zero runtime dependencies
-├── scripts/dev-server.mjs   # Server statis lokal (http://localhost:5173)
 └── src/
     ├── core/                # <-- Ambil folder ini untuk integrasi ke website Bookin
     │   ├── liveCamera.js    # Akses kamera belakang HP (blokir laptop/PC & tanpa galeri)
@@ -23,11 +21,9 @@ Bookin Camera 2/
     └── styles/main.css      # Styling minimalis + modal kamera
 ```
 
-## Menjalankan Lokal
-```bash
-npm run dev
-```
-Buka `http://localhost:5173`. Untuk uji kamera belakang asli di HP, deploy langsung repo ini ke **GitHub Pages** (otomatis HTTPS, tanpa build step).
+## Menjalankan Demo
+* **Lokal (PC/Laptop):** Buka `index.html` menggunakan extension **Live Server (Go Live)** di VS Code.
+* **Uji Kamera Belakang HP:** Deploy langsung repo ini ke **GitHub Pages** (otomatis HTTPS, tanpa Node.js atau build step).
 
 ## Contoh Integrasi ke Website Bookin
 ```js
