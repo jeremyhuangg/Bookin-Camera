@@ -9,7 +9,7 @@ Business logic kamera langsung (Vanilla JS / ES Module, tanpa framework) + web d
 
 ## Struktur Folder
 ```text
-Bookin Camera 2/
+Bookin Camera/
 ├── index.html               # Web dummy (Jam + Switcher Start / 45 Menit Terakhir / Selesai + Tombol Kamera)
 └── src/
     ├── core/                # <-- Ambil folder ini untuk integrasi ke website Bookin
